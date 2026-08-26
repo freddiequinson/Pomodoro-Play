@@ -7,12 +7,7 @@
   "permissions": [
     "storage",
     "alarms",
-    "notifications",
-    "tabs",
-    "activeTab"
-  ],
-  "host_permissions": [
-    "<all_urls>"
+    "notifications"
   ],
   "action": {
     "default_popup": "src/pages/popup/popup.html",

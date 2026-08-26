@@ -4,6 +4,7 @@ let totalTime;
 let isPaused = false;
 let currentCycle = 1;
 let totalCycles = 1;
+const timerAlarmName = 'pomodoro-timer-complete';
 
 // Initialize state object at the top of the file
 let state = {
@@ -75,9 +76,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       break;
     case 'GET_STATE':
       sendResponse({
-        timeLeft,
-        totalTime,
-        isPaused,
+        timeLeft: state.timeLeft,
+        totalTime: state.totalTime,
+        isPaused: state.isPaused,
         currentCycle,
         totalCycles
       });
@@ -223,6 +224,7 @@ function startTimer(minutes, seconds, timerType) {
   if (mins !== undefined && secs !== undefined) {
     state.timeLeft = (mins * 60) + secs;
     state.totalTime = state.timeLeft;
+    state.currentTimer = timerType;
   }
   
   // Ensure timeLeft is valid
@@ -230,6 +232,8 @@ function startTimer(minutes, seconds, timerType) {
     console.error('Invalid timer duration');
     return;
   }
+
+  createAlarm(state.timeLeft);
   
   state.isPaused = false;
   clearInterval(timer);
@@ -275,6 +279,7 @@ function startTimer(minutes, seconds, timerType) {
 function pauseTimer() {
   console.log('Pausing timer');
   clearInterval(timer);
+  chrome.alarms.clear(timerAlarmName);
   state.isPaused = true;
   updateState();
   
@@ -287,6 +292,7 @@ function pauseTimer() {
 function resumeTimer(timerType) {
   console.log('Resuming timer');
   state.isPaused = false;
+  createAlarm(state.timeLeft);
   
   // Restart the interval with current timeLeft
   timer = setInterval(() => {
@@ -320,6 +326,7 @@ function resumeTimer(timerType) {
 function stopTimer() {
   console.log('Stopping timer');
   clearInterval(timer);
+  chrome.alarms.clear(timerAlarmName);
   timer = null;
   state.timeLeft = 0;
   state.totalTime = 0;
@@ -514,6 +521,12 @@ function createAlarm(seconds) {
     delayInMinutes: delayInMinutes 
   });
 }
+
+chrome.alarms.onAlarm.addListener(async (alarm) => {
+  if (alarm.name !== timerAlarmName) return;
+  const stored = await chrome.storage.local.get(['currentTimer']);
+  handleTimerComplete(stored.currentTimer || 'work');
+});
 
 // Add new function for transition period
 function startTransitionTimer() {
@@ -729,4 +742,4 @@ function incrementTaskCompletionCount() {
       }
     });
   });
-} 
+}

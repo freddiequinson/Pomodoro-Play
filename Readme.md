@@ -1,76 +1,45 @@
-# Pomodoro Play 🎮⏰
+# Pomodoro Play
 
-A Chrome extension that combines the Pomodoro Technique with mini-games for your break time to convert your workspace into a fun productive place. Stay productive during work sessions and have fun during breaks!
+Pomodoro Play is a Manifest V3 Chrome extension that combines a configurable focus timer, a small
+task list and local break-time games. The service worker owns timer state, while the popup and
+floating task panel remain synchronized through Chrome's message and storage APIs.
 
-## Demo
+## What is implemented
 
-[Demo](https://drive.google.com/file/d/1BozsxFAUqzG_eI2vsZMZCp3tictTIeor/view?usp=sharing)
+- Configurable work and break durations with repeated cycles
+- Pause, resume and stop controls
+- Chrome alarm completion backstop for suspended service workers
+- Desktop notifications with timer actions
+- A task list shared between the popup and floating page panel
+- Local break-time games, including Snake, 2048, Tic Tac Toe and Rock Paper Scissors
+- Aggregate work, break, task and streak statistics in extension storage
 
-## Features
+## Install locally
 
-### Timer Functions
-- 🕒 Customizable work and break timers
-- ⏸️ Pause/Resume functionality
-- 🔄 Automatic transitions between work and break sessions
-- 📊 Visual progress tracking
-- 🔔 Desktop notifications with sound alerts
+1. Clone the repository.
+2. Open `chrome://extensions` in Chrome.
+3. Enable Developer mode.
+4. Select Load unpacked and choose the repository root.
+5. Pin Pomodoro Play from the extensions menu.
 
-### Break Time Games
-- 🐍 Snake
-- 🎲 2048
-- ⭕ Tic Tac Toe
-- ✌️ Rock Paper Scissors
-- 🎮 More games coming soon!
+The extension has no production build step and sends no task or timer data to a backend.
 
-## Installation
+## Verify the repository
 
-1. Clone this repository or download the ZIP file
-2. Open Chrome and navigate to `chrome://extensions/`
-3. Enable "Developer mode" in the top right
-4. Click "Load unpacked" and select the extension directory
+Node.js 22 or later is recommended.
 
-## How to Use
+```text
+npm ci
+npx playwright install chromium
+npm test
+```
 
-1. Click the extension icon in your Chrome toolbar
-2. Set your desired work and break durations
-3. Click "Start" to begin your work session
-4. When work time ends, you'll get a notification
-5. During breaks, access mini-games through the "Play Games" button
-6. Return to work when break time ends
+The test suite validates the manifest permission contract, timer commands through mocked public
+Chrome APIs, alarm completion behavior and the rendered popup DOM. CI runs the same commands on
+every push and pull request.
 
-## Project Structure
+See `ARCHITECTURE.md` for runtime boundaries and `SECURITY.md` for the permission and release model.
 
-## Technologies Used
+## Licence
 
-- HTML5
-- CSS3
-- JavaScript
-- Chrome Extension APIs
-- Canvas API (for games)
-
-## Contributing
-
-1. Fork the repository
-2. Create a new branch (`git checkout -b feature/improvement`)
-3. Make your changes
-4. Commit your changes (`git commit -am 'Add new feature'`)
-5. Push to the branch (`git push origin feature/improvement`)
-6. Create a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Acknowledgments
-
-- Inspired by the Pomodoro Technique
-- Game implementations based on classic arcade games
-- Built with modern Chrome Extension APIs
-
-## Support
-
-For bugs, feature requests, or questions, please [open an issue](https://github.com/yourusername/pomodoro-play/issues).
-
----
-
-Made with mind for productive breaks
+MIT. See `LICENSE`.

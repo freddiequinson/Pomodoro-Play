@@ -1,0 +1,14 @@
+{
+  "name": "pomodoro-play",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:popup",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:popup": "playwright test tests/popup.spec.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}

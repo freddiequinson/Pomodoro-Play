@@ -19,7 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const startTimerBtn = document.getElementById('startTimer');
   const pauseButton = document.getElementById('pauseTimer');
   const stopButton = document.getElementById('stopTimer');
-  const openGamesButton = document.getElementById('openGamesButton');
+  const timerGamesButton = document.getElementById('openGamesTimerButton');
+  const openGamesButtons = document.querySelectorAll('.open-games-button');
 
   let workTime = 0;
   let breakTime = 0;
@@ -105,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // When "Play Games" is clicked, open games.html in a new tab.
-  if (openGamesButton) {
+  openGamesButtons.forEach((openGamesButton) => {
     openGamesButton.addEventListener('click', () => {
       console.log('Opening games page');
       // First check if we're in break time
@@ -125,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
-  }
+  });
 
   // Check for any missed updates stored in chrome.storage
   chrome.storage.local.get(['lastTimerUpdate'], (result) => {
@@ -590,21 +591,21 @@ document.addEventListener('DOMContentLoaded', () => {
           color = '#4f46e5';
           // Show pause button, hide games button during work time
           pauseButton.classList.remove('hidden');
-          openGamesButton.classList.add('hidden');
+          timerGamesButton.classList.add('hidden');
           break;
         case 'break':
           text = 'Break Time';
           color = '#059669';
           // Hide pause button, show games button during break time
           pauseButton.classList.add('hidden');
-          openGamesButton.classList.remove('hidden');
+          timerGamesButton.classList.remove('hidden');
           break;
         case 'transition':
           text = 'Get Ready for Break!';
           color = '#eab308';
           // Show pause button, hide games button during transition
           pauseButton.classList.remove('hidden');
-          openGamesButton.classList.add('hidden');
+          timerGamesButton.classList.add('hidden');
           break;
       }
       
@@ -725,4 +726,4 @@ document.addEventListener('DOMContentLoaded', () => {
       if (lastActiveEl) lastActiveEl.textContent = `Last active: ${formatRelativeDate(stats.lastActiveDate)}`;
     });
   }
-}); 
+});
