@@ -457,7 +457,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const workSeconds = parseInt(workSecondsInput.value) || 0;
     const breakMinutes = parseInt(breakMinutesInput.value) || 0;
     const breakSeconds = parseInt(breakSecondsInput.value) || 0;
-    const cycles = parseInt(document.getElementById('repeatCycles').value) || 1;
+    const cycleValue = document.getElementById('repeatCycles').value.trim();
+    const cycles = Number(cycleValue);
+
+    if (!cycleValue || !Number.isInteger(cycles) || cycles < 1) {
+      alert('Repeat cycles must be a positive whole number.');
+      return;
+    }
     
     if ((workMinutes === 0 && workSeconds === 0) || (breakMinutes === 0 && breakSeconds === 0)) {
       alert('Please set both work and break timers.');

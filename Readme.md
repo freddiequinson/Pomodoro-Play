@@ -39,6 +39,7 @@ Chrome APIs, alarm completion behavior and the rendered popup DOM. CI runs the s
 every push and pull request.
 
 See `ARCHITECTURE.md` for runtime boundaries and `SECURITY.md` for the permission and release model.
+See `PROVENANCE.md` for the source repository and preserved-history record.
 
 ## Licence
 
